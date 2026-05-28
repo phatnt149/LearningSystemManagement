@@ -1,0 +1,47 @@
+<!doctype html>
+
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <title>User Form</title>
+    <th:block th:replace="base :: css"></th:block>
+</head>
+<body>
+
+    <div th:replace="base :: header"></div>
+
+    <div class="container mt-4">
+        <h3>User Form</h3>
+
+        <form th:action="@{/admin/users/save}" method="post"
+              enctype="multipart/form-data" th:object="${user}">
+
+            <input type="hidden" th:field="*{id}" />
+
+            <input class="form-control mb-2" th:field="*{username}" placeholder="Username"/>
+            <input class="form-control mb-2" th:field="*{password}" placeholder="Password" type="password"/>
+            <input class="form-control mb-2" th:field="*{email}" placeholder="Email"/>
+            <input class="form-control mb-2" th:field="*{fullName}" placeholder="Full Name"/>
+
+            <select name="roleIdParam" class="form-control mb-3" required>
+                <option value="">--Role --</option>
+                <option th:each="r : ${roles}"
+                        th:value="${r.id}"
+                        th:text="${r.name}"
+                        th:selected="${user.roleId != null and user.roleId.id == r.id}">
+                </option>
+            </select>
+
+            <input type="file" name="file" class="form-control mb-3"/>
+
+            <button class="btn btn-success">Save</button>
+
+        </form>
+
+    </div>
+
+    <div th:replace="base :: footer"></div>
+
+</body>
+</html>
+
+

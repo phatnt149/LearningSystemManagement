@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <title>Add Questions</title>
+    <th:block th:replace="base :: css"></th:block>
+</head>
+
+<body>
+
+    <div th:replace="base :: header"></div>
+
+    <div class="container mt-4">
+        <h3>Add Questions</h3>
+
+        <a th:href="@{/admin/quizzes/{id}/questions/add(id=${quizId})}"
+           class="btn btn-success mb-3">
+            ➕ Manually
+        </a>
+
+        <form th:action="@{/admin/quizzes/{id}/import(id=${quizId})}"
+              method="post"
+              enctype="multipart/form-data">
+
+            <input type="file" name="file" class="form-control mb-2" required/>
+
+            <button class="btn btn-primary">
+                📥 Import Excel
+            </button>
+        </form>
+    </div>
+
+    <div th:replace="base :: footer"></div>
+
+</body>
+</html>

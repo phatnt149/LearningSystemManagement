@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="3.0" xmlns="https://jakarta.ee/xml/ns/persistence" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd">
+  <!-- Define Persistence Unit -->
+  <persistence-unit name="my_persistence_unit">
+    <class>com.ntp.pojo.Questions</class>
+    <class>com.ntp.pojo.Enrollments</class>
+    <class>com.ntp.pojo.Users</class>
+    <class>com.ntp.pojo.DocumentViews</class>
+    <class>com.ntp.pojo.Posts</class>
+    <class>com.ntp.pojo.Answers</class>
+    <class>com.ntp.pojo.Recommendations</class>
+    <class>com.ntp.pojo.Roles</class>
+    <class>com.ntp.pojo.Categories</class>
+    <class>com.ntp.pojo.Comments</class>
+    <class>com.ntp.pojo.Payments</class>
+    <class>com.ntp.pojo.Subjects</class>
+    <class>com.ntp.pojo.Courses</class>
+    <class>com.ntp.pojo.Documents</class>
+    <class>com.ntp.pojo.Results</class>
+    <class>com.ntp.pojo.Notes</class>
+    <class>com.ntp.pojo.PostComments</class>
+    <class>com.ntp.pojo.Levels</class>
+    <class>com.ntp.pojo.Quizzes</class>
+  </persistence-unit>
+</persistence>

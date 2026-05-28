@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <title>Create Quiz</title>
+    <th:block th:replace="base :: css"></th:block>
+</head>
+
+<body>
+
+    <div th:replace="base :: header"></div>
+
+    <div class="container mt-4">
+
+        <h2>Question</h2>
+
+        <form th:action="@{/admin/quizzes/{id}/questions/save(id=${quizId})}" method="post">
+
+            <div th:each="i : ${#numbers.sequence(1, limit)}">
+
+                <h5>Question [[${i}]]</h5>
+
+                <input type="text" name="content" class="form-control mb-2" placeholder="Question"/>
+
+                <input type="text" name="a" class="form-control mb-2" placeholder="Answer A"/>
+                <input type="text" name="b" class="form-control mb-2" placeholder="Answer B"/>
+                <input type="text" name="c" class="form-control mb-2" placeholder="Answer C"/>
+                <input type="text" name="d" class="form-control mb-2" placeholder="Answer D"/>
+
+                <select name="correct" class="form-control mb-3">
+                    <option value="0">A</option>
+                    <option value="1">B</option>
+                    <option value="2">C</option>
+                    <option value="3">D</option>
+                </select>
+
+                <hr/>
+            </div>
+
+            <button class="btn btn-success">Save All</button>
+        </form>
+
+
+    </div>
+
+    <div th:replace="base :: footer"></div>
+
+</body>
+</html>

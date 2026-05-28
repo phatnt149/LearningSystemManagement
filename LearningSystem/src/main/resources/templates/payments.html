@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html xmlns:th="http://www.thymeleaf.org">
+
+    <head>
+
+        <title>
+            Payment Management
+        </title>
+
+    <th:block th:replace="base :: css"></th:block>
+
+</head>
+
+<body>
+
+    <div th:replace="base :: header"></div>
+
+    <div class="container mt-4">
+
+        <h2 class="mb-4">
+            Payment Management
+        </h2>
+
+        <table class="table table-bordered table-striped align-middle">
+
+            <thead class="table-dark">
+
+                <tr>
+
+                    <th>ID</th>
+
+                    <th>Student</th>
+
+                    <th>Course</th>
+
+                    <th>Amount</th>
+
+                    <th>Method</th>
+
+                    <th>Status</th>
+
+                    <th>Image</th>
+
+                    <th>Created At</th>
+
+                    <th width="180">
+                        Actions
+                    </th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr th:each="p : ${payments}">
+
+                    <td th:text="${p.id}"></td>
+
+                    <td>
+                        <span th:text="${p.userId.fullName}"></span>
+                    </td>
+
+                    <td>
+                        <span th:text="${p.courseId.name}"></span>
+                    </td>
+
+                    <td>
+                        <span th:text="${#numbers.formatDecimal(p.amount, 0, 'COMMA', 0, 'POINT')}"></span>
+                        đ
+                    </td>
+
+                    <td th:text="${p.method}"></td>
+
+                    <td>
+
+                        <span
+                            th:if="${p.status == 'PENDING'}"
+                            class="badge bg-warning text-dark">
+
+                            PENDING
+
+                        </span>
+
+                        <span
+                            th:if="${p.status == 'PAID'}"
+                            class="badge bg-success">
+
+                            PAID
+
+                        </span>
+
+                    </td>
+
+                    <td>
+
+                        <a
+                            th:if="${p.paymentImage != null}"
+                            th:href="${p.paymentImage}"
+                            target="_blank"
+                            class="btn btn-primary btn-sm">
+
+                            View
+
+                        </a>
+
+                    </td>
+
+                    <td>
+
+                        <span
+                            th:text="${p.createdAt != null ? #dates.format(p.createdAt, 'dd/MM/yyyy HH:mm') : ''}">
+                        </span>
+
+                    </td>
+
+                    <td>
+
+                        <a
+                            th:if="${p.status == 'PENDING'}"
+                            th:href="@{/admin/payments/{id}/confirm(id=${p.id})}"
+                            class="btn btn-success btn-sm"
+                            onclick="return confirm('Confirm this payment?')">
+
+                            Confirm
+
+                        </a>
+
+                        <span
+                            th:if="${p.status == 'PAID'}"
+                            class="text-success fw-bold">
+
+                            Confirmed
+
+                        </span>
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div th:replace="base :: footer"></div>
+
+</body>
+
+</html>

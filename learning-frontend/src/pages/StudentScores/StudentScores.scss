@@ -1,0 +1,70 @@
+.scores-layout {
+  min-height: 100vh;
+  background: #f5f7fb;
+}
+
+.scores-content {
+  padding: 32px 60px;
+}
+
+.scores-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+  gap: 20px;
+}
+
+.quiz-info-card {
+  border-radius: 18px;
+  margin-bottom: 28px;
+}
+
+.scores-table-card {
+  border-radius: 18px;
+}
+
+.student-name {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.table-loading {
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scores-loading {
+  min-height: 70vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.ant-table {
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.ant-table-thead > tr > th {
+  background: #f0f5ff !important;
+  font-weight: 700;
+}
+
+.ant-card {
+  box-shadow: 0 4px 20px
+    rgba(0, 0, 0, 0.05);
+}
+
+@media (max-width: 768px) {
+  .scores-content {
+    padding: 20px;
+  }
+
+  .scores-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

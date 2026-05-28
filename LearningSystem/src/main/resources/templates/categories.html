@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <title>Categories</title>
+    <th:block th:replace="base :: css"></th:block>
+</head>
+
+<body>
+
+    <div th:replace="base :: header"></div>
+
+    <div class="container mt-4">
+
+        <h3>Category Management</h3>
+
+        <a class="btn btn-primary mb-3" th:href="@{/admin/categories/create}">
+            Add Category
+        </a>
+
+        <table class="table table-striped">
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Action</th>
+            </tr>
+
+            <tr th:each="c : ${categories}">
+                <td th:text="${c.id}"></td>
+                <td th:text="${c.name}"></td>
+
+                <td>
+                    <a th:href="@{'/admin/categories/edit/' + ${c.id}}"
+                       class="btn btn-warning btn-sm">Edit</a>
+
+                    <a th:href="@{'/admin/categories/delete/' + ${c.id}}"
+                       class="btn btn-danger btn-sm"
+                       onclick="return confirm('Delete?')">Delete</a>
+                </td>
+            </tr>
+        </table>
+
+    </div>
+
+    <div th:replace="base :: footer"></div>
+
+</body>
+</html>

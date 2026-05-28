@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <title>Create Quiz</title>
+    <th:block th:replace="base :: css"></th:block>
+</head>
+
+<body>
+
+    <div th:replace="base :: header"></div>
+
+    <div class="container mt-4">
+
+        <h2>Create Quiz</h2>
+
+        <form th:action="@{/admin/quizzes/save}"
+              method="post"
+              th:object="${quiz}">
+
+            <input type="hidden" th:field="*{id}" />
+
+            <input type="hidden"
+                   th:if="${_csrf != null}"
+                   th:name="${_csrf.parameterName}"
+                   th:value="${_csrf.token}" />
+
+            <input type="text"
+                   th:field="*{title}"
+                   class="form-control mb-2"
+                   placeholder="Title"
+                   required/>
+
+            <input type="number"
+                   th:field="*{duration}"
+                   class="form-control mb-2"
+                   placeholder="Duration"/>
+
+            <select th:field="*{type}" class="form-control mb-2">
+                <option value="EXAM">EXAM</option>
+                <option value="QUIZ">QUIZ</option>
+            </select>
+
+            <select name="subjectIdParam" class="form-control mb-2">
+                <option value="">-- Select Subject --</option>
+                <option th:each="s : ${subjects}"
+                        th:value="${s.id}"
+                        th:text="${s.name}"
+                        th:selected="${quiz.subjectId != null && s.id == quiz.subjectId.id}">
+                </option>
+            </select>
+
+            <select name="courseIdParam" class="form-control mb-2">
+                <option value="">-- Select Course --</option>
+                <option th:each="c : ${courses}"
+                        th:value="${c.id}"
+                        th:text="${c.name}"
+                        th:selected="${quiz.courseId != null && c.id == quiz.courseId.id}">
+                </option>
+            </select>
+
+            <input type="number"
+                   th:field="*{questionLimit}"
+                   class="form-control mb-2"
+                   placeholder="Number of questions"/>
+            
+            <label>Start Time</label>
+            <input type="datetime-local"
+                   th:field="*{startTime}"
+                   class="form-control mb-2"/>
+
+            <label>End Time</label>
+            <input type="datetime-local"
+                   th:field="*{endTime}"
+                   class="form-control mb-2"/>
+
+            <label>Random Questions</label>
+            <select th:field="*{randomQuestions}" class="form-control mb-2">
+                <option value="true">Yes</option>
+                <option value="false">No</option>
+            </select>
+
+            <select th:field="*{isActive}" class="form-control mb-2">
+                <option value="true">Active</option>
+                <option value="false">Inactive</option>
+            </select>
+
+            <button class="btn btn-success">Save</button>
+        </form>
+
+
+    </div>
+
+    <div th:replace="base :: footer"></div>
+
+</body>
+</html>

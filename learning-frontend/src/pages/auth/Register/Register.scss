@@ -1,0 +1,125 @@
+.register-container {
+  min-height: 100vh;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  padding: 40px 20px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #001f5c,
+      #004080
+    );
+}
+
+.register-card {
+  width: 430px;
+
+  border-radius: 20px !important;
+
+  overflow: hidden;
+
+  border: none !important;
+
+  box-shadow:
+    0 15px 50px rgba(0, 0, 0, 0.25);
+
+  padding: 10px;
+}
+
+.register-header {
+  text-align: center;
+
+  margin-bottom: 30px;
+
+  img {
+    width: 80px;
+
+    margin-bottom: 15px;
+  }
+
+  h3 {
+    color: #001f5c !important;
+
+    margin-bottom: 5px !important;
+
+    font-weight: 700;
+  }
+
+  p {
+    color: #777;
+
+    font-size: 14px;
+  }
+}
+
+.ant-input-affix-wrapper {
+  height: 48px;
+
+  border-radius: 10px !important;
+}
+
+.ant-input {
+  font-size: 15px;
+}
+
+.register-btn {
+  height: 48px;
+
+  border-radius: 10px !important;
+
+  background: #ffcc00 !important;
+
+  border: none !important;
+
+  color: #000 !important;
+
+  font-size: 16px;
+
+  font-weight: 700;
+
+  transition: all 0.25s ease;
+
+  &:hover {
+    background: #ffdb4d !important;
+
+    transform: translateY(-2px);
+  }
+}
+
+.ant-upload-wrapper {
+  width: 100%;
+}
+
+.ant-upload-select {
+  width: 100%;
+}
+
+.register-footer {
+  margin-top: 10px;
+
+  text-align: center;
+
+  p {
+    color: #777;
+
+    font-size: 14px;
+  }
+
+  a {
+    color: #1677ff;
+
+    font-weight: 600;
+
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}

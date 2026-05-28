@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+
+
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <title>Document Form</title>
+    <th:block th:replace="base :: css"></th:block>
+</head>
+
+<body>
+
+    <div th:replace="base :: header"></div>
+
+    <div class="container mt-4">
+
+        <h3 th:text="${document.id == null} ? 'Upload Document' : 'Edit Document'"></h3>
+
+        <form th:action="@{/admin/documents/save}"
+              method="post"
+              enctype="multipart/form-data"
+              th:object="${document}">
+
+            <input type="hidden" th:field="*{id}" />
+
+            <input type="hidden"
+                   th:if="${_csrf != null}"
+                   th:name="${_csrf.parameterName}"
+                   th:value="${_csrf.token}"/>
+
+            <input type="text"
+                   th:field="*{title}"
+                   class="form-control mb-2"
+                   placeholder="Title"
+                   required/>
+
+            <textarea th:field="*{description}"
+                      class="form-control mb-2"
+                      placeholder="Description"></textarea>
+
+            <select name="subjectId" class="form-control mb-2" required>
+                <option value="">-- Select Subject --</option>
+                <option th:each="s : ${subjects}"
+                        th:value="${s.id}"
+                        th:text="${s.name}"
+                        th:selected="${document.subjectId != null && s.id == document.subjectId.id}">
+                </option>
+            </select>
+
+            <select name="categoryId" class="form-control mb-2" required>
+                <option value="">-- Select Category --</option>
+                <option th:each="c : ${categories}"
+                        th:value="${c.id}"
+                        th:text="${c.name}"
+                        th:selected="${document.categoryId != null && c.id == document.categoryId.id}">
+                </option>
+            </select>
+
+            <select name="levelId" class="form-control mb-2" required>
+                <option value="">-- Select Level --</option>
+                <option th:each="l : ${levels}"
+                        th:value="${l.id}"
+                        th:text="${l.name}"
+                        th:selected="${document.levelId != null && l.id == document.levelId.id}">
+                </option>
+            </select>
+
+            <select th:field="*{type}" class="form-control mb-2" required>
+                <option value="pdf">PDF</option>
+                <option value="video">Video</option>
+                <option value="slide">Slide</option>
+            </select>
+
+            <input type="file"
+                   name="file"
+                   class="form-control mb-2"
+                   th:required="${document.id == null}" />
+
+            <div th:if="${document.fileUrl != null}" class="mb-3">
+                <label>Current File:</label>
+                <a th:href="${document.fileUrl}" target="_blank">View file</a>
+            </div>
+
+            <button type="submit" class="btn btn-success">
+                <span th:text="${document.id == null} ? 'Upload' : 'Update'"></span>
+            </button>
+
+        </form>
+
+    </div>
+
+    <div th:replace="base :: footer"></div>
+
+</body>
+</html>

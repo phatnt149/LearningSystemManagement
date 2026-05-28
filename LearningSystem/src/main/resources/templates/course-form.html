@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <title>Course Form</title>
+    <th:block th:replace="base :: css"></th:block>
+</head>
+
+<body>
+
+    <div th:replace="base :: header"></div>
+
+    <div class="container mt-4">
+
+        <h3 th:text="${course.id == null} ? 'Create Course' : 'Edit Course'"></h3>
+
+        <form th:action="@{/admin/courses/save}" method="post">
+
+            <input type="hidden" name="id" th:value="${course.id}"/>
+
+            <input type="hidden"
+                   th:if="${_csrf != null}"
+                   th:name="${_csrf.parameterName}"
+                   th:value="${_csrf.token}"/>
+
+            <input type="text"
+                   name="name"
+                   class="form-control mb-3"
+                   placeholder="Course name"
+                   th:value="${course.name}"
+                   required/>
+
+            <select name="subjectId" class="form-control mb-3" required>
+                <option value="">-- Select Subject --</option>
+                <option th:each="s : ${subjects}"
+                        th:value="${s.id}"
+                        th:text="${s.name}"
+                        th:selected="${course.subjectId != null && s.id == course.subjectId.id}">
+                </option>
+            </select>
+
+            <input type="datetime-local"
+                   name="startDate"
+                   class="form-control mb-3"
+                   th:value="${course.startDate != null} ? ${#dates.format(course.startDate, 'yyyy-MM-dd''T''HH:mm')} : ''"
+                   required/>
+
+            <input type="datetime-local"
+                   name="endDate"
+                   class="form-control mb-3"
+                   th:value="${course.endDate != null} ? ${#dates.format(course.endDate, 'yyyy-MM-dd''T''HH:mm')} : ''"
+                   required/>
+
+            <select name="lecturerId" class="form-control mb-3">
+                <option value="">-- Assign later (default admin) --</option>
+
+                <option th:each="l : ${lecturers}"
+                        th:value="${l.id}"
+                        th:text="${l.fullName}"
+                        th:selected="${course.lecturerId != null && l.id == course.lecturerId.id}">
+                </option>
+            </select>
+
+            <input type="number"
+                   name="price"
+                   class="form-control mb-3"
+                   placeholder="Course price"
+                   min="0"
+                   step="0.01"
+                   th:value="${course.price}" />
+
+            <input type="number"
+                   name="maxStudents"
+                   class="form-control mb-3"
+                   placeholder="Max students"
+                   min="1"
+                   th:value="${course.maxStudents}" />
+
+            <label class="mb-2">
+                <input type="checkbox" name="isOpen"
+                       th:checked="${course.isOpen != null && course.isOpen}">
+                Allow enrollment
+            </label>
+
+
+            <button type="submit" class="btn btn-success">
+                <span th:text="${course.id == null} ? 'Create' : 'Update'}"></span>
+            </button>
+
+        </form>
+
+    </div>
+
+    <div th:replace="base :: footer"></div>
+
+</body>
+</html>

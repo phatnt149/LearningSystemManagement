@@ -1,0 +1,112 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <title>Admin Dashboard</title>
+    <th:block th:replace="base :: css"></th:block>
+</head>
+<body>
+
+    <div th:replace="base :: header"></div>
+
+    <div class="container mt-4">
+
+        <h3 class="fw-bold mb-4">Dashboard</h3>
+
+        <div class="row">
+
+            <div class="col-md-3">
+                <div class="card text-white bg-primary">
+                    <div class="card-body">
+                        <h6>Total Users</h6>
+                        <h3 th:text="${totalUsers} ?: 0">0</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card text-white bg-success">
+                    <div class="card-body">
+                        <h6>Documents</h6>
+                        <h3 th:text="${totalDocuments} ?: 0">0</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card text-white bg-warning">
+                    <div class="card-body">
+                        <h6>Revenue</h6>
+                        <h3 th:text="${totalRevenue} + ' VNĐ'">0</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card text-white bg-danger">
+                    <div class="card-body">
+                        <h6>Subjects</h6>
+                        <h3 th:text="${totalSubjects} ?: 0">0</h3>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="mt-4">
+            <h5>Quick Actions</h5>
+            <a class="btn btn-primary me-2" th:href="@{/admin/users/create}">+ User</a>
+            <a class="btn btn-success me-2" th:href="@{/admin/documents/create}">+ Document</a>
+            <a class="btn btn-warning" th:href="@{/admin/subjects/create}">+ Subject</a>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header">Recent Users</div>
+            <div class="card-body">
+                <table class="table table-hover">
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                    </tr>
+
+                    <tr th:each="u : ${recentUsers}" th:if="${recentUsers != null}">
+                        <td th:text="${u.fullName}"></td>
+                        <td th:text="${u.email}"></td>
+                        <td>
+                            <span class="badge bg-info"
+                                  th:text="${u.roleId != null ? u.roleId.name : 'N/A'}"></span>
+                        </td>
+                    </tr>
+
+                </table>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header">Recent Documents</div>
+            <div class="card-body">
+                <table class="table table-striped">
+                    <tr>
+                        <th>Title</th>
+                        <th>Subject</th>
+                        <th>Uploader</th>
+                    </tr>
+
+                    <tr th:each="d : ${recentDocs}" th:if="${recentDocs != null}">
+                        <td th:text="${d.title}"></td>
+                        <td th:text="${d.subjectId != null ? d.subjectId.name : ''}"></td>
+
+
+                        <td th:text="${d.uploadedBy != null ? d.uploadedBy.fullName : ''}"></td>
+                    </tr>
+
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <div th:replace="base :: footer"></div>
+
+</body>
+</html>

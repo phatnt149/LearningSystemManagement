@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <title>Quiz List</title>
+    <th:block th:replace="base :: css"></th:block>
+</head>
+
+<body>
+
+    <div th:replace="base :: header"></div>
+
+    <div class="container mt-4">
+
+        <h2>Quiz List</h2>
+
+        <a th:href="@{/admin/quizzes/add}" class="btn btn-success mb-3">
+            Create Quiz
+        </a>
+
+        <table class="table table-bordered table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Title</th>
+                    <th>Duration</th>
+                    <th>Type</th>
+                    <th>Start Time</th>
+                    <th>End Time</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr th:each="q : ${quizzes}">
+                    <td th:text="${q.id}"></td>
+                    <td th:text="${q.title}"></td>
+                    <td th:text="${q.duration} + ' minutes'"></td>
+                    <td th:text="${q.type}"></td>
+
+                    <td th:text="${q.startTime != null ? #dates.format(q.startTime, 'dd/MM/yyyy HH:mm') : ''}"></td>
+                    <td th:text="${q.endTime != null ? #dates.format(q.endTime, 'dd/MM/yyyy HH:mm') : ''}"></td>
+                    <td>
+                        <a th:href="@{/admin/quizzes/{id}/questions/options(id=${q.id})}"
+                           class="btn btn-primary btn-sm">
+                            Add Questions
+                        </a>
+                        <a th:href="@{/admin/quizzes/{id}/questions(id=${q.id})}" 
+                           class="btn btn-primary btn-sm">
+                            Edit Questions
+                        </a>
+                        <a th:href="@{/admin/quizzes/edit/{id}(id=${q.id})}"
+                           class="btn btn-warning btn-sm">
+                            Edit
+                        </a>
+
+                        <a th:href="@{/admin/quizzes/delete/{id}(id=${q.id})}"
+                           class="btn btn-danger btn-sm"
+                           onclick="return confirm('Are you sure?')">
+                            Delete
+                        </a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+    <div th:replace="base :: footer"></div>
+
+</body>
+</html>

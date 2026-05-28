@@ -1,0 +1,146 @@
+.payment-page {
+  min-height: 100vh;
+  background: #f5f7fb;
+  padding: 40px 60px;
+}
+
+.payment-container {
+  max-width: 1400px;
+  margin: auto;
+}
+
+.page-header {
+  margin-bottom: 30px;
+
+  h2 {
+    margin-bottom: 6px !important;
+    font-size: 32px !important;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .ant-typography {
+    color: #666;
+    font-size: 15px;
+  }
+}
+
+.stats-row {
+  margin-bottom: 28px;
+}
+
+.stats-card {
+  border-radius: 18px !important;
+  border: none !important;
+  box-shadow:
+    0 6px 18px
+    rgba(0, 0, 0, 0.06);
+
+  .ant-statistic {
+    padding: 6px;
+  }
+
+  .ant-statistic-content {
+    font-size: 28px;
+    font-weight: 700;
+  }
+}
+
+.table-card {
+  border-radius: 20px !important;
+  border: none !important;
+  overflow: hidden;
+  box-shadow:
+    0 8px 24px
+    rgba(0, 0, 0, 0.06);
+
+  .ant-table {
+    background: transparent;
+  }
+
+  .ant-table-thead > tr > th {
+    background: #f8fafc !important;
+    font-weight: 700;
+    font-size: 15px;
+  }
+
+  .ant-table-tbody > tr > td {
+    padding: 20px 16px;
+    vertical-align: middle;
+  }
+
+  .ant-table-row {
+    transition: 0.25s;
+
+    &:hover {
+      background: #fafcff !important;
+    }
+  }
+}
+
+.course-name {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: #111827;
+}
+
+.loading-box {
+  height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.empty-card {
+  border-radius: 20px !important;
+  border: none !important;
+  padding: 50px;
+  text-align: center;
+  box-shadow:
+    0 8px 24px
+    rgba(0, 0, 0, 0.06);
+}
+
+.ant-tag {
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.ant-btn {
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+@media screen and (max-width: 992px) {
+  .payment-page {
+    padding: 24px;
+  }
+
+  .page-header h2 {
+    font-size: 26px !important;
+  }
+
+  .table-card {
+    overflow-x: auto;
+  }
+}
+
+@media screen and (max-width: 576px) {
+  .payment-page {
+    padding: 16px;
+  }
+
+  .stats-card {
+    .ant-statistic-content {
+      font-size: 22px;
+    }
+  }
+
+  .page-header h2 {
+    font-size: 22px !important;
+  }
+}

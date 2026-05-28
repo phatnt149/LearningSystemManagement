@@ -1,0 +1,43 @@
+<!doctype html>
+
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Documents</title>
+    <th:block th:replace="base :: css"></th:block>
+</head>
+<body>
+
+<div th:replace="base :: header"></div>
+
+<div class="container mt-4">
+
+<h3>Document Management</h3>
+
+<a class="btn btn-success mb-3" th:href="@{/admin/documents/create}">Add Document</a>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Title</th>
+        <th>Type</th>
+        <th>Subject</th>
+        <th>Action</th>
+    </tr>
+
+    <tr th:each="d : ${documents}">
+        <td th:text="${d.title}"></td>
+        <td th:text="${d.type}"></td>
+        <td th:text="${d.subject.name}"></td>
+
+        <td>
+            <a class="btn btn-warning btn-sm">Edit</a>
+            <a class="btn btn-danger btn-sm">Delete</a>
+        </td>
+    </tr>
+</table>
+
+</div>
+
+<div th:replace="base :: footer"></div>
+
+</body>
+</html>

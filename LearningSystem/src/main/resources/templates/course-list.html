@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <title>Courses</title>
+    <th:block th:replace="base :: css"></th:block>
+</head>
+<body>
+
+    <div th:replace="base :: header"></div>
+
+    <div class="container mt-4">
+
+        <h3>Course Management</h3>
+
+        <form method="get" th:action="@{/admin/courses}" class="row mb-3">
+
+            <div class="col-md-4">
+                <input type="text"
+                       name="kw"
+                       class="form-control"
+                       placeholder="Search course..."
+                       th:value="${kw}">
+            </div>
+
+            <div class="col-md-4">
+                <select name="subjectId" class="form-control">
+                    <option value="">-- All Subjects --</option>
+                    <option th:each="s : ${subjects}"
+                            th:value="${s.id}"
+                            th:text="${s.name}"
+                            th:selected="${subjectId != null and subjectId == s.id}">
+                    </option>
+                </select>
+            </div>
+
+            <div class="col-md-2">
+                <button class="btn btn-primary w-100">Search</button>
+            </div>
+
+        </form>
+
+        <a class="btn btn-success mb-3" th:href="@{/admin/courses/create}">
+            Create Course
+        </a>
+
+        <table class="table table-bordered table-striped">
+            <tr>
+                <th>Name</th>
+                <th>Subject</th>
+                <th>Status</th>
+                <th>Price</th>
+                <th>Students</th>
+                <th>Action</th>
+            </tr>
+
+            <tr th:each="c : ${courses}">
+                <td th:text="${c.name}"></td>
+                <td th:text="${c.subjectId.name}"></td>
+
+                <td>
+                    <span th:if="${c.isOpen}" class="badge bg-success">Open</span>
+                    <span th:unless="${c.isOpen}" class="badge bg-danger">Closed</span>
+                </td>
+
+                <td>
+                    <span th:if="${c.price == 0}">Free</span>
+                    <span th:if="${c.price > 0}" th:text="${c.price} + ' VND'"></span>
+                </td>
+
+                <td>
+                    <span th:if="${enrollmentCounts[c.id] < c.maxStudents}"
+                          th:text="${enrollmentCounts[c.id]} + ' / ' + ${c.maxStudents}">
+                    </span>
+
+                    <span th:if="${enrollmentCounts[c.id] >= c.maxStudents}"
+                          class="text-danger fw-bold">
+                        Full
+                    </span>
+                </td>
+
+                <td>
+                    <a th:href="@{'/admin/courses/' + ${c.id}}"
+                       class="btn btn-info btn-sm">
+                        View
+                    </a>
+
+                    <a th:href="@{'/admin/courses/edit/' + ${c.id}}"
+                       class="btn btn-warning btn-sm">
+                        Edit
+                    </a>
+
+                    <a th:href="@{'/admin/courses/delete/' + ${c.id}}"
+                       class="btn btn-danger btn-sm"
+                       onclick="return confirm('Delete?')">
+                        Delete
+                    </a>
+                </td>
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(courses)}">
+                <td colspan="5" class="text-center text-muted">
+                    No courses found
+                </td>
+            </tr>
+
+        </table>
+
+    </div>
+
+    <div th:replace="base :: footer"></div>
+
+</body>
+</html>

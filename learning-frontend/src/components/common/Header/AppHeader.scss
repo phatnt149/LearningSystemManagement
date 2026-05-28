@@ -1,0 +1,77 @@
+.app-header {
+  display: flex;
+  align-items: center;
+  background: linear-gradient(90deg, #0f172a, #1e3a8a);
+  padding: 0 30px;
+  height: 64px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+
+  .logo {
+    color: #fff;
+    font-size: 22px;
+    font-weight: 700;
+    margin-right: 40px;
+    letter-spacing: 1px;
+  }
+
+  .menu {
+    flex: 1;
+    background: transparent;
+    border-bottom: none;
+
+    .ant-menu-item {
+      color: #cbd5e1;
+      font-weight: 500;
+
+      &:hover {
+        color: #fff !important;
+      }
+    }
+
+    .ant-menu-item-selected {
+      background: rgba(255, 255, 255, 0.15) !important;
+      border-radius: 8px;
+      color: #fff !important;
+    }
+  }
+
+  .right {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    color: #fff;
+
+    .icon {
+      font-size:25px;
+      cursor: pointer;
+      transition: all 0.3s;
+
+      &:hover {
+        transform: scale(1.2);
+        color: #ffd666;
+      }
+    }
+
+    .user {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      padding: 6px 12px;
+      border-radius: 20px;
+      transition: all 0.3s;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.15);
+      }
+
+      span {
+        font-weight: 500;
+      }
+    }
+  }
+}
+
+.ant-badge a{
+  color: black!important;
+}

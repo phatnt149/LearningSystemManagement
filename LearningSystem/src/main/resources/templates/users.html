@@ -1,0 +1,66 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <title>User Management</title>
+    <th:block th:replace="base :: css"></th:block>
+</head>
+<body>
+
+    <div th:replace="base :: header"></div>
+
+    <div class="container mt-4">
+        <h3>User Management</h3>
+
+        <form method="get" th:action="@{/admin/users}" class="mb-3 d-flex">
+            <input type="text"
+                   name="kw"
+                   class="form-control me-2"
+                   placeholder="Search username, name, email..."
+                   th:value="${kw}">
+            <button class="btn btn-primary">Search</button>
+        </form>
+
+        <a class="btn btn-success mb-3" th:href="@{/admin/users/create}">
+            ➕ Add User
+        </a>
+
+        <table class="table table-striped">
+            <tr>
+                <th>Username</th>
+                <th>Full Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Action</th>
+            </tr>
+
+            <tr th:each="u : ${users}">
+                <td th:text="${u.username}"></td>
+                <td th:text="${u.fullName}"></td>
+                <td th:text="${u.email}"></td>
+                <td th:text="${u.roleId.name}"></td>
+
+                <td>
+                    <a th:href="@{'/admin/users/edit/' + ${u.id}}"
+                       class="btn btn-warning btn-sm">Edit</a>
+
+                    <a th:href="@{'/admin/users/delete/' + ${u.id}}"
+                       class="btn btn-danger btn-sm"
+                       onclick="return confirm('Delete?')">
+                        Delete
+                    </a>
+                </td>
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(users)}">
+                <td colspan="5" class="text-center text-muted">
+                    No users found
+                </td>
+            </tr>
+        </table>
+
+    </div>
+
+    <div th:replace="base :: footer"></div>
+
+</body>
+</html>

@@ -1,0 +1,74 @@
+// src/pages/Course/MyCourses/MyCourses.scss
+
+.my-course-page {
+  padding: 40px 70px;
+  min-height: 100vh;
+  background: #f5f7fb;
+
+  .section-box {
+    margin-bottom: 60px;
+  }
+
+  .course-card {
+    border-radius: 16px;
+    transition: 0.3s;
+    height: 100%;
+
+    &:hover {
+      transform: translateY(-4px);
+    }
+
+    .course-top {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 10px;
+    }
+
+    .meta {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 16px 0;
+      color: #666;
+
+      span {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+    }
+
+    .desc {
+      color: #777;
+      display: block;
+      min-height: 50px;
+      margin-bottom: 16px;
+    }
+
+    .price {
+      display: block;
+      font-size: 18px;
+      font-weight: 700;
+      color: #1677ff;
+      margin-top: 10px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+  }
+
+  .enrolled {
+    border: 2px solid #52c41a;
+  }
+}
+
+.loading-box {
+  height: 70vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}

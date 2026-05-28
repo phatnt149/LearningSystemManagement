@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <title>Course Detail</title>
+    <th:block th:replace="base :: css"></th:block>
+</head>
+
+<body>
+
+    <div th:replace="base :: header"></div>
+
+    <div class="container mt-4">
+
+        <div class="card shadow mb-4">
+            <div class="card-body">
+                <h3 class="mb-2" th:text="${course.name}"></h3>
+                <p class="text-muted">
+                    <strong>Subject:</strong>
+                    <span th:text="${course.subjectId.name}"></span>
+                </p>
+            </div>
+        </div>
+
+        <div class="card shadow mb-4">
+            <div class="card-body">
+                <h5 class="mb-3">➕ Add Section</h5>
+
+                <form th:action="@{/admin/courses/section/add}" method="post" class="row g-2">
+
+                    <input type="hidden"
+                           th:if="${_csrf != null}"
+                           th:name="${_csrf.parameterName}"
+                           th:value="${_csrf.token}"/>
+
+                    <div class="col-md-8">
+                        <input type="text"
+                               name="name"
+                               class="form-control"
+                               placeholder="Enter section name"
+                               required/>
+                    </div>
+
+                    <input type="hidden" name="courseId" th:value="${course.id}"/>
+
+                    <div class="col-md-4">
+                        <button class="btn btn-primary w-100">
+                            Add Section
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+
+        <div th:each="s : ${sections}" class="card shadow mb-3">
+            <div class="card-body">
+
+                <h5 class="mb-3 text-primary">
+                    📚 <span th:text="${s.name}"></span>
+                </h5>
+
+                <div class="mb-2">
+                    <button type="button"
+                            class="btn btn-sm btn-warning"
+                            th:onclick="'showEditForm(' + ${s.id} + ')'"
+                            th:attr="data-name=${s.name}">
+                        Edit
+                    </button>
+
+                    <a class="btn btn-sm btn-danger"
+                       th:href="@{/admin/courses/section/delete/{id}(id=${s.id}, courseId=${course.id})}">
+                        Delete
+                    </a>
+                </div>
+
+                <form th:action="@{/admin/courses/lesson/add}" method="post" class="row g-2 mb-3">
+
+                    <input type="hidden"
+                           th:if="${_csrf != null}"
+                           th:name="${_csrf.parameterName}"
+                           th:value="${_csrf.token}"/>
+
+                    <div class="col-md-4">
+                        <input type="text"
+                               name="name"
+                               class="form-control"
+                               placeholder="Lesson name"
+                               required/>
+                    </div>
+
+                    <div class="col-md-3">
+                        <select name="documentId" class="form-control" required>
+                            <option value="">-- Select Document --</option>
+                            <option th:each="d : ${documents}"
+                                    th:value="${d.id}"
+                                    th:text="${d.title}">
+                            </option>
+                        </select>
+
+                        <button type="button"
+                                class="btn btn-sm btn-outline-primary mt-2 w-100"
+                                th:onclick="'toggleDocForm(' + ${s.id} + ')'">
+                            ➕ Add Document
+                        </button>
+                    </div>
+
+                    <input type="hidden" name="sectionId" th:value="${s.id}"/>
+                    <input type="hidden" name="courseId" th:value="${course.id}"/>
+
+                    <div class="col-md-3">
+                        <button class="btn btn-success w-100">
+                            Add Lesson
+                        </button>
+                    </div>
+
+                </form>
+
+                <div th:id="'doc-form-' + ${s.id}"
+                     class="border rounded p-3 mb-3 bg-light"
+                     style="display:none;">
+
+                    <form th:action="@{/admin/documents/save}"
+                          method="post"
+                          enctype="multipart/form-data"
+                          class="row g-2">
+
+                        <input type="hidden"
+                               th:if="${_csrf != null}"
+                               th:name="${_csrf.parameterName}"
+                               th:value="${_csrf.token}"/>
+
+                        <div class="col-md-3">
+                            <input type="text"
+                                   name="title"
+                                   class="form-control"
+                                   placeholder="Document title"
+                                   required/>
+                        </div>
+
+                        <div class="col-md-3">
+                            <input type="text"
+                                   name="description"
+                                   class="form-control"
+                                   placeholder="Description"
+                                   required/>
+                        </div>
+
+                        <div class="col-md-2">
+                            <select name="type" class="form-control" required>
+                                <option value="">Type</option>
+                                <option value="PDF">PDF</option>
+                                <option value="VIDEO">Video</option>
+                                <option value="IMAGE">Image</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-2">
+                            <input type="file"
+                                   name="file"
+                                   class="form-control"
+                                   required/>
+                        </div>
+
+                        <input type="hidden" name="subjectId" th:value="${course.subjectId.id}"/>
+                        <input type="hidden" name="categoryId" value="1"/>
+                        <input type="hidden" name="levelId" value="1"/>
+
+                        <div class="col-md-2">
+                            <button class="btn btn-primary w-100">
+                                Save
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+
+                <table class="table table-bordered table-hover">
+                    <thead class="table-light">
+                        <tr>
+                            <th style="width: 40%">Lesson</th>
+                            <th>Document</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr th:each="l : ${s.lessonsSet}">
+                            <td th:text="${l.name}"></td>
+                            <td>
+                                <a th:href="${l.documentId.fileUrl}"
+                                   target="_blank"
+                                   class="btn btn-sm btn-outline-primary">
+                                    View File
+                                </a>
+                            </td>
+                        </tr>
+
+                        <tr th:if="${#lists.isEmpty(s.lessonsSet)}">
+                            <td colspan="2" class="text-center text-muted">
+                                No lessons yet
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+
+    </div>
+
+    <div th:replace="base :: footer"></div>
+
+    <script th:src="@{/js/course.js}"></script>
+
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Đăng nhập hệ thống</title>
+    <th:block th:replace="base :: css"></th:block>
+    <style>
+        body {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            height: 100vh;
+        }
+        .login-card {
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        .login-left {
+            background: #0d6efd;
+            color: white;
+            padding: 40px;
+        }
+        .login-right {
+            padding: 40px;
+            background: white;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container d-flex align-items-center justify-content-center" style="height:100vh;">
+    <div class="row shadow-lg login-card" style="width: 900px;">
+
+        <div class="col-md-5 login-left d-flex flex-column justify-content-center">
+            <h2 class="fw-bold">Admin System</h2>
+            <p class="mt-3">
+                Quản lý học liệu số, tài liệu, sinh viên và hệ thống một cách dễ dàng.
+            </p>
+        </div>
+
+        <div class="col-md-7 login-right">
+            <h3 class="mb-4 text-center fw-bold">Đăng nhập</h3>
+
+            <div th:if="${param.error}" class="alert alert-danger">
+                Sai tài khoản hoặc mật khẩu
+            </div>
+
+            <form method="post" th:action="@{/login}">
+                <div class="form-floating mb-3">
+                    <input type="text" class="form-control" id="username" name="username" placeholder="Tên đăng nhập" required>
+                    <label for="username">Tên đăng nhập</label>
+                </div>
+
+                <div class="form-floating mb-4">
+                    <input type="password" class="form-control" id="password" name="password" placeholder="Mật khẩu" required>
+                    <label for="password">Mật khẩu</label>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 py-2 fw-bold">
+                    Đăng nhập
+                </button>
+            </form>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
